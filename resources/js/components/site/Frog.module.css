@@ -1,0 +1,24 @@
+.disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: min(100%, 22rem);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--neu-raised);
+}
+
+/* Anneau intérieur en creux */
+.disc::before {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  box-shadow: var(--neu-inset);
+}
+
+.frog {
+  position: relative;
+  width: 72%;
+}

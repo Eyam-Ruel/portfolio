@@ -1,0 +1,4 @@
+/* Point d'entrée des styles globaux : tokens de la palette puis reset et typographie. */
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+@import './tokens.css';
+@import './base.css';

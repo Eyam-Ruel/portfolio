@@ -1,0 +1,230 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding: var(--space-s) var(--gutter) 0;
+  pointer-events: none;
+}
+
+.bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-m);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: var(--neu-raised-sm);
+  transition:
+    padding var(--dur) var(--ease-out),
+    box-shadow var(--dur) ease,
+    background-color var(--dur) ease;
+}
+
+/* Header compacté après le premier scroll */
+.header[data-scrolled='true'] .bar {
+  padding-block: var(--space-2xs);
+  box-shadow: var(--neu-raised);
+}
+
+.logo {
+  flex-shrink: 0;
+  border-radius: var(--radius-s);
+}
+
+.desktopNav {
+  display: none;
+}
+
+.list {
+  display: flex;
+  gap: var(--space-2xs);
+}
+
+.link {
+  display: block;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color var(--dur-fast) ease,
+    box-shadow var(--dur) var(--ease-out),
+    background-color var(--dur) ease;
+}
+
+.link:hover {
+  color: var(--text-strong);
+  background: var(--highlight);
+}
+
+/* Section courante : creux neumorphique */
+.link[aria-current='location'] {
+  color: var(--text-strong);
+  background: var(--surface);
+  box-shadow: var(--neu-inset);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.cvLink,
+.burger {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-strong);
+  box-shadow: var(--neu-raised-sm);
+  transition:
+    box-shadow var(--dur) var(--ease-out),
+    color var(--dur-fast) ease;
+}
+
+.cvLink:hover,
+.burger:hover {
+  color: var(--text-strong);
+  box-shadow: var(--neu-hover);
+}
+
+.cvLink:active,
+.burger:active {
+  box-shadow: var(--neu-inset);
+}
+
+/* Libellé "CV" remplacé par l'icône de téléchargement au survol / focus */
+.cvLink {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cvLabel,
+.cvIcon {
+  grid-area: 1 / 1;
+  transition:
+    translate var(--dur) var(--ease-spring),
+    opacity var(--dur-fast) ease;
+}
+
+.cvIcon {
+  translate: 0 120%;
+  opacity: 0;
+}
+
+.cvLink:is(:hover, :focus-visible) .cvLabel {
+  translate: 0 -120%;
+  opacity: 0;
+}
+
+.cvLink:is(:hover, :focus-visible) .cvIcon {
+  translate: 0 0;
+  opacity: 1;
+}
+
+.cvLink,
+.cta {
+  display: none;
+}
+
+/* --- Menu mobile --- */
+.panel {
+  pointer-events: auto;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  padding: 6rem var(--gutter) var(--space-xl);
+  background: color-mix(in oklab, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelList {
+  display: grid;
+  gap: var(--space-s);
+  width: min(100%, 20rem);
+  text-align: center;
+}
+
+.panelList .link {
+  padding: var(--space-s) var(--space-l);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel:not([hidden]) {
+    animation: panel-in var(--dur) var(--ease-out);
+  }
+
+  .panel:not([hidden]) li {
+    animation: item-in var(--dur-slow) var(--ease-out) backwards;
+  }
+
+  .panel li:nth-child(2) { animation-delay: 50ms; }
+  .panel li:nth-child(3) { animation-delay: 100ms; }
+  .panel li:nth-child(4) { animation-delay: 150ms; }
+}
+
+@keyframes panel-in {
+  from { opacity: 0; }
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .desktopNav {
+    display: block;
+  }
+
+  .cta {
+    display: inline-flex;
+  }
+
+  .cvLink {
+    display: grid;
+  }
+
+  .burger,
+  .panel {
+    display: none;
+  }
+
+  .actions {
+    gap: var(--space-xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .cvLabel,
+  .cvIcon {
+    transition: none;
+  }
+}

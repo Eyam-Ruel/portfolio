@@ -1,0 +1,21 @@
+/* Positionnée en coordonnées document : elle défile avec la page entre deux sauts. */
+.box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 4rem;
+  transform-origin: 0 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.flip {
+  transform-origin: 50% 50%;
+}
+
+@media (min-width: 48rem) {
+  .box {
+    width: 5.5rem;
+  }
+}

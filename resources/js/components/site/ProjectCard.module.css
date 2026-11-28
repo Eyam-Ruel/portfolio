@@ -1,0 +1,178 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--neu-raised);
+  min-width: 0;
+  transition:
+    box-shadow var(--dur) var(--ease-out),
+    border-color var(--dur) ease;
+}
+
+.card[data-linked='true']:hover,
+.card[data-linked='true']:focus-within {
+  box-shadow: var(--neu-hover);
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+}
+
+.media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin: var(--space-s) var(--space-s) 0;
+  border-radius: calc(var(--radius-m) - var(--space-s));
+  background: var(--bg-deep);
+  box-shadow: var(--neu-inset);
+}
+
+/* Image hors flux : elle ne participe jamais au calcul de la taille de la
+   carte, ce qui évite les boucles de layout (Safari) au survol. */
+.media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.card:hover .media img {
+  transform: scale(1.03);
+}
+
+.placeholder {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-m) var(--space-l) var(--space-l);
+}
+
+.period {
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.period::first-letter {
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: var(--step-1);
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Toute la carte devient cliquable, sans imbriquer de liens. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.card:has(.link:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.arrow {
+  display: inline-block;
+  margin-left: 0.25em;
+  vertical-align: -0.1em;
+  color: var(--text);
+  transition: transform var(--dur) var(--ease-spring);
+}
+
+.card:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+.summary {
+  flex: 1;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.tech,
+.skill {
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.tech {
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  border: 1px solid var(--border);
+}
+
+.skill {
+  color: var(--text);
+  border: 1px dashed var(--border);
+}
+
+/* Projet vedette : image et texte côte à côte sur grand écran */
+@media (min-width: 64rem) {
+  .card[data-featured='true'] {
+    flex-direction: row;
+  }
+
+  .card[data-featured='true'] .media {
+    flex: 1.2;
+    aspect-ratio: auto;
+    min-height: 20rem;
+    margin: var(--space-s) 0 var(--space-s) var(--space-s);
+  }
+
+  .card[data-featured='true'] .body {
+    flex: 1;
+    justify-content: center;
+    padding: var(--space-xl);
+  }
+
+  .card[data-featured='true'] .title {
+    font-size: var(--step-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .media img,
+  .arrow {
+    transition: none;
+  }
+
+}

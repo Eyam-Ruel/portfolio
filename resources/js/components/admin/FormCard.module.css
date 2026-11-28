@@ -1,0 +1,43 @@
+.card {
+  display: grid;
+  gap: var(--space-l);
+  padding: var(--space-l);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--neu-raised);
+}
+
+@media (min-width: 48rem) {
+  .card {
+    padding: var(--space-xl);
+  }
+}
+
+.summary {
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-s);
+  background: color-mix(in oklab, var(--danger) 12%, transparent);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--border);
+}
+
+/* Grille de champs : une colonne sur mobile, deux à partir des tablettes. */
+.grid {
+  display: grid;
+  gap: var(--space-l);
+}
+
+@media (min-width: 40rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

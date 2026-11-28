@@ -1,0 +1,81 @@
+.button {
+  position: fixed;
+  right: var(--gutter);
+  bottom: calc(var(--space-m) + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--neu-raised);
+  opacity: 0;
+  translate: 0 1.5rem;
+  pointer-events: none;
+  transition:
+    opacity var(--dur) ease,
+    translate var(--dur) var(--ease-spring),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.button[data-visible='true'] {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+.button:hover {
+  box-shadow: var(--neu-hover);
+}
+
+.button:active {
+  box-shadow: var(--neu-inset);
+}
+
+.frog {
+  width: 2.9rem;
+  overflow: visible;
+}
+
+.skin { fill: var(--accent); }
+.eye { fill: var(--white); }
+.pupils { fill: var(--green-950); }
+.cheek { fill: var(--mint-300); opacity: 0.85; }
+
+.arrow {
+  fill: none;
+  stroke: var(--green-950);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .body,
+  .pupils {
+    transition: transform var(--dur) var(--ease-spring);
+  }
+
+  /* Au survol : la grenouille saute et regarde vers le haut. */
+  .button:hover .body,
+  .button:focus-visible .body {
+    transform: translateY(-5px);
+  }
+
+  .button:hover .pupils,
+  .button:focus-visible .pupils {
+    transform: translateY(-2.5px);
+  }
+
+  .button:active .body {
+    transform: translateY(-1px) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: opacity var(--dur) ease;
+    translate: none;
+  }
+}

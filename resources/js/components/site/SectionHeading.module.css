@@ -1,0 +1,35 @@
+.heading {
+  display: grid;
+  gap: var(--space-s);
+  max-width: 40rem;
+  margin-bottom: var(--space-xl);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 1.75rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.title {
+  font-size: var(--step-3);
+}
+
+.lead {
+  font-size: var(--step-1);
+  line-height: 1.5;
+}

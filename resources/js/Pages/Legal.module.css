@@ -1,0 +1,28 @@
+.page {
+  display: grid;
+  gap: var(--space-l);
+  max-width: 48rem;
+  padding-block: 8rem var(--space-section);
+}
+
+.title {
+  font-size: var(--step-3);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-s);
+  padding: var(--space-l);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--neu-raised);
+}
+
+.card h2 {
+  font-size: var(--step-1);
+}
+
+.back {
+  justify-self: start;
+}

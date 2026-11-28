@@ -1,0 +1,54 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.mark {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 12px;
+  box-shadow: var(--neu-raised-sm);
+  transition: transform var(--dur) var(--ease-spring);
+}
+
+.tile {
+  fill: var(--accent);
+}
+
+.eye {
+  fill: var(--white);
+}
+
+.pupil {
+  fill: var(--green-950);
+}
+
+.smile {
+  fill: none;
+  stroke: var(--green-950);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.word {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  color: var(--text-strong);
+}
+
+.dot {
+  color: var(--accent);
+}
+
+a:hover .mark {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transition: none;
+  }
+}

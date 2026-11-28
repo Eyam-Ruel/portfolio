@@ -1,0 +1,219 @@
+.layout {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.story {
+  display: grid;
+  align-content: start;
+  gap: var(--space-m);
+  max-width: 38rem;
+}
+
+.anecdote {
+  display: flex;
+  gap: var(--space-m);
+  align-items: flex-start;
+  margin-top: var(--space-s);
+  padding: var(--space-l);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--neu-inset);
+}
+
+.anecdoteIcon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--neu-raised-sm);
+  font-size: 1.4rem;
+  transition: transform var(--dur) var(--ease-spring);
+}
+
+.anecdote:hover .anecdoteIcon {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+.anecdoteTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.side {
+  display: grid;
+  gap: var(--space-l);
+  align-content: start;
+}
+
+.panel {
+  padding: var(--space-l);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--neu-raised);
+}
+
+.panelTitle {
+  margin-bottom: var(--space-m);
+  font-size: var(--step-1);
+}
+
+.timeline {
+  display: grid;
+  gap: var(--space-l);
+  border-left: 2px solid var(--border);
+}
+
+.step {
+  position: relative;
+  padding-left: var(--space-l);
+}
+
+/* Pastille sur la ligne de temps */
+.step::before {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+.stepPeriod {
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.stepPlace {
+  font-size: var(--step--1);
+  font-style: italic;
+}
+
+.expertise {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.expertise li {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.expertise li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.6em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.skillsTitle {
+  margin: var(--space-2xl) 0 var(--space-l);
+  font-size: var(--step-2);
+}
+
+.skills {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.skillGroup {
+  padding: var(--space-l);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--neu-raised);
+  transition: box-shadow var(--dur) var(--ease-out);
+}
+
+.skillGroup:hover {
+  box-shadow: var(--neu-hover);
+}
+
+.art {
+  margin: calc(-1 * var(--space-s)) calc(-1 * var(--space-s)) var(--space-m);
+  padding: var(--space-s) var(--space-m) var(--space-2xs);
+  border-radius: calc(var(--radius-m) - var(--space-xs));
+  background: var(--bg-deep);
+  box-shadow: var(--neu-inset);
+}
+
+.groupTitle {
+  margin-bottom: var(--space-m);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--heading);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.chip {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  font-size: var(--step--1);
+  font-weight: 500;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur) ease;
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+  background: var(--highlight);
+}
+
+@media (min-width: 48rem) {
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--space-2xl);
+  }
+}
+
+@media (min-width: 75rem) {
+  .skills {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anecdoteIcon,
+  .chip,
+  .skillGroup {
+    transition: none;
+  }
+
+  .chip:hover,
+  .anecdote:hover .anecdoteIcon {
+    transform: none;
+  }
+}

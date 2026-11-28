@@ -1,0 +1,22 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: var(--gutter);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-l);
+  width: min(100%, 26rem);
+  padding: var(--space-xl) var(--space-l);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--neu-raised);
+}
+
+.title {
+  font-size: var(--step-2);
+  text-align: center;
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "id": "jump-city",
+    "title": "Jump City",
+    "summary": "Amélioration graphique du site web de Jump City : production de maquettes et analyse des besoins du client.",
+    "image": "projects/jumpcity.webp",
+    "imageAlt": "Logo Jump City",
+    "imageWidth": 800,
+    "imageHeight": 467,
+    "url": "https://www.jumpcity.fr",
+    "stack": ["Figma"],
+    "skills": ["Communication interne", "Analyse du besoin client"],
+    "start": "2026-04",
+    "end": "2026-06",
+    "featured": true
+  },
+  {
+    "id": "myportfolio",
+    "title": "Myportfolio",
+    "summary": "Travail complet sur un CMS de portfolio open-source.",
+    "image": null,
+    "imageAlt": "",
+    "url": null,
+    "stack": ["Symfony 7", "Tailwind"],
+    "skills": ["Mise en place"],
+    "start": "2026-04",
+    "end": "2026-06",
+    "featured": false
+  },
+  {
+    "id": "bac-a-sable",
+    "title": "Bac à sable intégration",
+    "summary": "Une série de petits exercices d'entraînement à l'intégration web.",
+    "image": "projects/bac-a-sable.webp",
+    "imageAlt": "Illustration du projet Bac à sable",
+    "imageWidth": 323,
+    "imageHeight": 323,
+    "url": "https://eyam-ruel.github.io/bac_a_sable/",
+    "stack": ["HTML5", "CSS3", "JavaScript"],
+    "skills": [],
+    "start": "2025-10",
+    "end": "2026-01",
+    "featured": false
+  },
+  {
+    "id": "greenify",
+    "title": "Greenify, maquette d'app mobile",
+    "summary": "Maquette Figma d'une application mobile fictive, réalisée en équipe.",
+    "image": "projects/greenify.webp",
+    "imageAlt": "Écrans de la maquette mobile Greenify",
+    "imageWidth": 800,
+    "imageHeight": 456,
+    "url": "https://www.figma.com/design/cE5CUBMIH0vmiKslnb9olQ/Greenify-Maquettes?node-id=0-1",
+    "stack": ["Figma"],
+    "skills": ["Travail d'équipe"],
+    "start": "2024-10",
+    "end": "2025-02",
+    "featured": false
+  }
+]

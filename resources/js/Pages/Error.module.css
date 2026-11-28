@@ -1,0 +1,33 @@
+.page {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-s);
+  min-height: 100svh;
+  padding: var(--gutter);
+  text-align: center;
+}
+
+.status {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 20vw, 10rem);
+  font-weight: 800;
+  line-height: 1;
+  background: var(--gradient-text);
+  background-clip: text;
+  color: transparent;
+}
+
+.title {
+  font-size: var(--step-2);
+}
+
+.link {
+  margin-top: var(--space-m);
+  color: var(--link);
+  font-weight: 600;
+}
+
+.link:hover {
+  color: var(--link-hover);
+}

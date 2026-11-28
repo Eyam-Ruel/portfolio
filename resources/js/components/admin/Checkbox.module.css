@@ -1,0 +1,33 @@
+.wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-s);
+}
+
+.input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+  accent-color: var(--green-700);
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.label {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.hint {
+  font-size: var(--step--1);
+}
+
+.error {
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--danger);
+}

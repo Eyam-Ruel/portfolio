@@ -1,0 +1,93 @@
+{
+  "name": "Eyam RUEL",
+  "role": "Développeur web Full Stack",
+  "school": "BUT Métiers du Multimédia et de l'Internet",
+  "availability": "En recherche d'alternance jusqu'en septembre 2027",
+  "email": "rueleyam@gmail.com",
+  "cv": "cv-eyam-ruel.pdf",
+  "links": [
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "handle": "Eyam RUEL",
+      "url": "https://www.linkedin.com/in/eyam-ruel-6b558432a"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "handle": "Eyam-Ruel",
+      "url": "https://github.com/Eyam-Ruel"
+    }
+  ],
+  "tagline": "Un développeur passionné qui progresse en MMI, toujours à la recherche des dernières innovations pour évoluer en permanence.",
+  "bio": [
+    "Je suis développeur web Full Stack, en 3e année de BUT MMI. Mon parcours a commencé par une curiosité pour le fonctionnement des objets, puis s'est transformé en passion pour la création d'expériences numériques à la fois esthétiques et fonctionnelles.",
+    "Je crois en un code propre, maintenable et respectueux des bonnes pratiques. Qu'il s'agisse d'interfaces front-end réactives ou de back-ends évolutifs, j'aborde chaque projet avec le souci du détail."
+  ],
+  "anecdote": "Au début, je voulais créer des jeux vidéo. Je me suis trompé de formation… et je suis devenu dev web.",
+  "timeline": [
+    {
+      "period": "2024 – aujourd'hui",
+      "title": "BUT MMI, 3e année",
+      "place": "IUT de Bobigny",
+      "detail": "Développement web, design graphique et communication numérique. Spécialisation développement web."
+    },
+    {
+      "period": "2023",
+      "title": "Baccalauréat général, Maths & NSI",
+      "place": "Lycée Paul le Rolland, Drancy",
+      "detail": "Mention bien."
+    }
+  ],
+  "expertise": [
+    "Développement web Full Stack (front & back)",
+    "Frameworks JavaScript modernes",
+    "Conception et architecture de bases de données",
+    "Expérience utilisateur et conception d'interfaces"
+  ],
+  "skills": [
+    {
+      "group": "Front-end",
+      "items": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "React",
+        "XML"
+      ],
+      "icon": "front"
+    },
+    {
+      "group": "Back-end",
+      "items": [
+        "PHP",
+        "Symfony",
+        "MySQL",
+        "Python"
+      ],
+      "icon": "back"
+    },
+    {
+      "group": "Outils & DevOps",
+      "items": [
+        "Git",
+        "Linux",
+        "Figma",
+        "VS Code"
+      ],
+      "icon": "devops"
+    },
+    {
+      "group": "Conception",
+      "items": [
+        "Responsive design",
+        "Optimisation des performances",
+        "Atomic design",
+        "Méthode agile",
+        "Wireframes & prototypes"
+      ],
+      "icon": "design"
+    }
+  ],
+  "rhythm": "Rythme : 1 semaine à l'école, 1 semaine en entreprise"
+}

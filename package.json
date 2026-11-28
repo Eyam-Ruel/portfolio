@@ -1,0 +1,28 @@
+{
+  "name": "portfolio-eyam-ruel",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@gsap/react": "^2.1.2",
+    "@inertiajs/react": "^3.9.1",
+    "@inertiajs/vite": "^3.9.1",
+    "gsap": "^3.15.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "laravel-vite-plugin": "^3.2.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.3"
+  }
+}

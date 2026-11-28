@@ -1,0 +1,82 @@
+/* Styles partagés par les pages de l'administration (contenu des lignes de liste, sections). */
+
+.itemTitle {
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 600;
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+.itemMeta {
+  font-size: var(--step--1);
+  overflow-wrap: anywhere;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-top: var(--space-xs);
+}
+
+.chip {
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: var(--space-xs);
+  padding: 0.1rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.badgeMuted {
+  composes: badge;
+  background: color-mix(in oklab, var(--danger) 14%, transparent);
+  color: var(--danger);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--radius-s);
+  object-fit: cover;
+  background: var(--bg-deep);
+}
+
+.thumbEmpty {
+  composes: thumb;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--chip-text);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-l);
+  margin-top: var(--space-2xl);
+}
+
+.sectionTitle {
+  font-size: var(--step-2);
+}

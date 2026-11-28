@@ -1,0 +1,43 @@
+.fly {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 41;
+  width: 1.4rem;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.wing {
+  fill: var(--white);
+  stroke: var(--mint-300);
+  stroke-width: 1;
+  opacity: 0.85;
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+.body {
+  fill: var(--green-950);
+  stroke: var(--mint-300);
+  stroke-width: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wing {
+    animation: flap 70ms linear infinite alternate;
+  }
+
+  .buzz {
+    animation: jitter 240ms steps(3) infinite;
+  }
+}
+
+@keyframes flap {
+  to { scale: 1 0.35; }
+}
+
+@keyframes jitter {
+  33% { translate: 1px -1px; }
+  66% { translate: -1px 1px; }
+}

@@ -1,0 +1,114 @@
+/*
+ * Design tokens.
+ * Palette d'origine conservée : seules l'opacité, les mélanges et les
+ * dégradés varient d'un thème à l'autre.
+ */
+:root {
+  /* --- Palette d'origine --- */
+  --green-950: #033b03;
+  --green-800: #0d5e1e;
+  --green-700: #247724;
+  --green-500: #2cb12c;
+  --green-400: #29d129;
+  --green-300: #5fff5f;
+  --mint-100: #caffe2;
+  --mint-50: #ddffec;
+  --mint-300: #92dbb4;
+  --white: #ffffff;
+
+  /* --- Typographie --- */
+  --font-display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --step-2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --step-3: clamp(2rem, 1.6rem + 2vw, 3rem);
+  --step-4: clamp(2.6rem, 1.8rem + 4.2vw, 5.4rem);
+
+  /* --- Espacements & formes --- */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-section: clamp(5rem, 4rem + 6vw, 9rem);
+  --container: 72rem;
+  --gutter: 1rem;
+
+  --radius-s: 0.75rem;
+  --radius-m: 1.25rem;
+  --radius-l: 2rem;
+  --radius-pill: 999px;
+
+  /* --- Mouvement --- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur: 300ms;
+  --dur-slow: 700ms;
+
+  color-scheme: light;
+
+  /* --- Thème clair (défaut) --- */
+  --bg: var(--mint-50);
+  --bg-deep: var(--mint-100);
+  --surface: var(--mint-50);
+  --text: var(--green-700);
+  --text-strong: var(--green-950);
+  --heading: var(--green-800);
+  /* #2cb12c et #29d129 n'atteignent pas 4.5:1 sur la menthe :
+     on les réserve aux aplats et à la décoration. */
+  --link: var(--green-700);
+  --link-hover: var(--green-950);
+  --accent: var(--green-400);
+  --on-accent: var(--green-950);
+  --accent-glow: color-mix(in oklab, var(--green-400) 35%, transparent);
+  --border: color-mix(in oklab, var(--mint-300) 70%, transparent);
+  --focus: var(--green-800);
+  --chip-bg: var(--mint-100);
+  --chip-text: var(--green-800);
+  --header-bg: color-mix(in oklab, var(--mint-50) 70%, transparent);
+  --gradient-text: linear-gradient(100deg, var(--green-700), var(--green-800) 60%, var(--green-950));
+  --highlight: color-mix(in oklab, var(--green-400) 40%, transparent);
+  --danger: #a3141e;
+
+  /* Neumorphisme : lumière en haut à gauche */
+  --neu-light: color-mix(in oklab, var(--white) 90%, transparent);
+  --neu-dark: color-mix(in oklab, var(--mint-300) 65%, transparent);
+  --neu-raised: -6px -6px 14px var(--neu-light), 6px 6px 16px var(--neu-dark);
+  --neu-raised-sm: -3px -3px 8px var(--neu-light), 3px 3px 9px var(--neu-dark);
+  --neu-hover: -9px -9px 20px var(--neu-light), 10px 10px 24px var(--neu-dark);
+  --neu-inset: inset 4px 4px 9px var(--neu-dark), inset -4px -4px 9px var(--neu-light);
+}
+
+/* --- Thème sombre --- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: color-mix(in oklab, var(--green-950) 55%, #000);
+  --bg-deep: color-mix(in oklab, var(--green-950) 40%, #000);
+  --surface: color-mix(in oklab, var(--green-950) 60%, #000);
+  --text: color-mix(in oklab, var(--mint-100) 82%, var(--green-950));
+  --text-strong: var(--mint-50);
+  --heading: var(--mint-100);
+  --link: var(--green-400);
+  --link-hover: var(--green-300);
+  --accent: var(--green-400);
+  --on-accent: var(--green-950);
+  --accent-glow: color-mix(in oklab, var(--green-300) 30%, transparent);
+  --border: color-mix(in oklab, var(--green-700) 45%, transparent);
+  --focus: var(--green-300);
+  --chip-bg: color-mix(in oklab, var(--green-800) 45%, transparent);
+  --chip-text: var(--mint-100);
+  --header-bg: color-mix(in oklab, var(--green-950) 45%, transparent);
+  --gradient-text: linear-gradient(100deg, var(--green-300), var(--green-400) 55%, var(--mint-300));
+  --highlight: color-mix(in oklab, var(--green-400) 22%, transparent);
+  --danger: #ff8a8a;
+
+  --neu-light: color-mix(in oklab, var(--green-800) 22%, transparent);
+  --neu-dark: color-mix(in oklab, #000 60%, transparent);
+}

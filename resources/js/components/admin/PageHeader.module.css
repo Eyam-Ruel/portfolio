@@ -1,0 +1,17 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-bottom: var(--space-xl);
+}
+
+.title {
+  font-size: var(--step-3);
+}
+
+.description {
+  margin-top: var(--space-xs);
+  max-width: 60ch;
+}
